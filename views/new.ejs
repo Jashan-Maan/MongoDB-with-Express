@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Chat</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <h3 class="text-center text-3xl font-bold mt-3 mb-5">
+      Write a new message...
+    </h3>
+    <form
+      class="flex flex-col justify-center items-center"
+      method="post"
+      action="/chats"
+    >
+      <input
+        type="text"
+        name="from"
+        placeholder="From"
+        class="w-1/2 border border-black rounded-lg px-2 py-1 m-1"
+      />
+      <textarea
+        name="msg"
+        class="w-1/2 h-24 border border-black rounded-lg px-2 py-1 m-1"
+        placeholder="Write your message here..."
+      ></textarea>
+      <input
+        type="text"
+        name="to"
+        placeholder="To"
+        class="w-1/2 border border-black rounded-lg px-2 py-1 m-1"
+      />
+      <button
+        class="bg-blue-400 hover:bg-blue-600 text-white font-bold py-1 px-4 rounded mt-2 cursor-pointer"
+      >
+        Send message
+      </button>
+    </form>
+  </body>
+</html>

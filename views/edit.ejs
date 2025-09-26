@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Chat</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <h1 class="text-center text-3xl font-bold mt-3 mb-5">Edit Chat</h1>
+    <form
+      method="post"
+      action="/chats/<%= chat._id %>?_method=PUT"
+      class="w-1/2 mx-auto"
+    >
+      <div class="mb-4">
+        <label for="from" class="block text-sm font-bold mb-2">From:</label>
+        <input
+          type="text"
+          readonly
+          id="from"
+          name="from"
+          value="<%= chat.from %>"
+          class="p-2 w-full border-none outline-none"
+          required
+        />
+      </div>
+      <div class="mb-4">
+        <label for="to" class="block text-sm font-bold mb-2">To:</label>
+        <input
+          type="text"
+          readonly
+          id="to"
+          name="to"
+          value="<%= chat.to %>"
+          class="p-2 w-full border-none outline-none"
+          required
+        />
+      </div>
+      <div class="mb-4">
+        <label for="msg" class="block text-sm font-bold mb-2">Message:</label>
+        <textarea
+          id="msg"
+          name="msg"
+          class="border border-gray-400 p-2 w-full"
+          required
+        >
+<%= chat.msg %></textarea
+        >
+      </div>
+      <button
+        type="submit"
+        class="bg-blue-400 hover:bg-blue-600 text-white font-bold py-1 px-4 rounded"
+      >
+        Update Chat
+      </button>
+    </form>
+  </body>
+</html>
