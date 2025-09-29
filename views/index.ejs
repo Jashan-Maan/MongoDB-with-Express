@@ -10,22 +10,31 @@
     <h1 class="text-center text-3xl font-bold mt-3 mb-5">All Chats!</h1>
     <form method="get" action="/chats/new">
       <button
-        class="bg-blue-400 hover:bg-blue-600 text-white font-bold py-1 px-4 rounded mb-5 ml-5 cursor-pointer"
+        class="bg-blue-400 hover:bg-blue-600 text-white font-semibold py-1 px-4 rounded mb-5 ml-5 cursor-pointer"
       >
         New chat
       </button>
     </form>
     <% for( let chat of chats ) { %>
-    <div class="w-1/2 bg-blue-100 p-5 rounded-lg inline-block mx-5 mb-5">
+    <div class="w-1/2 bg-blue-100 p-5 rounded-lg mx-auto mb-5">
       <div class="flex justify-between items-center mb-2">
         <p>From: <%= chat.from %></p>
-        <form method="get" action="/chats/<%= chat._id %>/edit">
-          <button
-            class="edit bg-blue-400 hover:bg-blue-600 text-white font-bold py-1 px-4 rounded-xl cursor-pointer"
-          >
-            Edit
-          </button>
-        </form>
+        <div class="flex justify-between items-center gap-3">
+          <form method="get" action="/chats/<%= chat._id %>">
+            <button
+              class="show bg-blue-400 hover:bg-blue-600 text-white font-semibold py-1 px-4 rounded-xl cursor-pointer"
+            >
+              Show
+            </button>
+          </form>
+          <form method="get" action="/chats/<%= chat._id %>/edit">
+            <button
+              class="edit bg-blue-400 hover:bg-blue-600 text-white font-semibold py-1 px-4 rounded-xl cursor-pointer"
+            >
+              Edit
+            </button>
+          </form>
+        </div>
       </div>
       <div class="bg-blue-400 text-white py-1 px-2 rounded-lg my-2">
         <p><%= chat.msg%></p>
